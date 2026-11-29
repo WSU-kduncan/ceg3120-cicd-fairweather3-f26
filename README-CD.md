@@ -1,1 +1,106 @@
 # Project 7 - Nathan Fairweather - CEG 3120
+*Presentation Scheduled for December 7th, 2:30pm*
+
+---
+
+# Part 4 - Project Description and Diagram
+
+*(temp, reqs so I don't miss stuff)*
+
+```md
+Create a diagram (or diagrams) of the continuous deployment process configured in this project.  It should (at minimum) address how the GitHub Action running results in the server running a new container process - again, according to the workflow that this project enables.
+
+Your diagram must have a clean layout and show what happens in GitHub, in DockerHub, and on your AWS instance.
+
+1. Continuous Deployment Project Overview
+    - What is the goal of this project
+    - What tools are used in this project and what are their roles
+    - Diagram of project
+    - [If applicable] What is **not working** in this project
+2. Resources Section
+    - Note: this can be at document top, scattered within document as resources were used, or placed at bottom
+    - Add resources used in the project by linking them and making a statement of how it was used.  If generative AI was used, state which platform and what prompts were given and again, a statement of how it was used.
+
+Create a `README.md` in the root folder of your GitHub repository:
+
+1. Summarize the project contents in the repository
+2. Link to `README-CI.md` and `README-CD.md` with a brief summary about what users will find in each document. 
+```
+---
+
+# Part 1 - Script a Refresh
+
+*(temp, documentation reqs)*
+```md
+1. EC2 Instance Details
+    - AMI information
+    - Instance type 
+    - Recommended volume size
+    - Security Group configuration
+    - Security Group configuration justification / explanation
+2. Docker Setup on OS on the EC2 instance
+    - How to install Docker for OS on the EC2 instance
+    - Additional dependencies based on OS on the EC2 instance
+    - How to confirm Docker is installed and that OS on the EC2 instance can successfully run containers
+3. Testing on EC2 Instance
+    - How to pull container image from DockerHub repository
+    - How to run container from image 
+      - Note the differences between using the `-it` flag and the `-d` flags and which you would recommend once the testing phase is complete
+    - How to verify that the container is successfully serving the web application
+4. Scripting Container Application Refresh
+    - Description of the bash script
+    - How to test / verify that the script successfully performs its taskings
+    - **LINK to bash script** in repository
+```
+--- 
+
+# Part 2 - Listen
+
+*(Temp, Documentation again)*
+```md
+- Configuring a webhook Listener on EC2 Instance
+    - How to install adnanh's webhook to the EC2 instance
+    - How to verify successful installation
+    - Summary of the webhook definition file
+    - How to verify definition file was loaded by webhook
+    - How to verify webhook is receiving payloads that trigger it
+        - how to monitor logs from running webhook
+        - what to look for in docker process views
+    - LINK to definition file in repository
+- Configure a webhook Service on EC2 Instance
+    - Summary of webhook service file contents
+    - How to enable and start the webhook service
+    - How to verify webhook service is capturing payloads and triggering bash script
+    - LINK to service file in repository
+```
+---
+
+# Part 3 - Send a Payload
+
+*(temp, documentation again)*
+```md
+1. Configuring a GitHub Webhook
+    - How to enable GitHub to send payloads to the EC2 `webhook` listener
+    - Which event you chose, what triggers it to send a payload to the EC2 `webhook` listener, and why you chose it over the other events you considered, including `push`
+    - How to verify a successful payload delivery
+    - How to validate that your webhook *only triggers* when requests are coming from GitHub
+2. GitHub Webhooks vs. DockerHub Webhooks - contrast the two:
+    - What event sends a payload, and when that happens in your pipeline
+    - How the receiving server can verify who sent the payload
+    - Which you would use for this deployment, and why
+```
+
+---
+### Testing & Proof (Temporary, going to delete once I finish my screenshots)
+```md
+1. Instance and Security Group - your EC2 instance running, and its Security Group inbound rules, including the port your webhook listens on.
+2. Docker on the instance - docker --version, and docker ps running without sudo.
+3. Site from your image - docker ps showing your DockerHub image running with its port mapping, and a browser showing your site at the instance's public IP.
+4. Refresh script - docker ps before and after running your script, showing a new container ID running the latest image.
+5. Restart behavior - docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' <container> showing your restart policy, and uptime with docker ps after a reboot showing the container came back on its own.
+6. Hook loaded - webhook log output showing your definition file was loaded and your hook is available.
+7. Service - systemctl status webhook showing the service active and enabled, including after the reboot from item 5.
+8. Payload delivery - your GitHub webhook's Recent Deliveries showing a successful delivery to your instance, and the webhook log entry for that delivery.
+9. Negative test - send a request to your hook that does not meet your trigger rules (for example, a curl POST without a valid signature). Show the response, the webhook log entry, and docker ps showing that the container ID did not change.
+10. End to end - after pushing a new tag with a visible change, the site in a browser and docker ps before and after, showing a new container ID and your change without you logging in to the instance.
+```
