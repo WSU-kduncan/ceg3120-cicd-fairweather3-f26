@@ -35,7 +35,8 @@ Parameters:
     Description: Port the webhook listener is on
     Type: Number
     Default: 9000
-AWSRegionAMI: # AMI for Ubuntu server
+Mappings:
+  AWSRegionAMI: # AMI for Ubuntu server
     us-east-1: # N. Virginia
       HVM64: ami-0d97d7f07b25dd693 # Verify this in EC2 console later, this is just from my last lab
 
