@@ -1,0 +1,41 @@
+# I'm gonna be dumb and try to type this out with another once next to me
+# Would not be a shock if I goof it somehow
+
+# Start this jazz
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+   Continuous Deployment Host: Ubuntu EC2 instance with an elastic ip address, its own VPC, a security group for SSH, a web app, and a webhook listener.
+
+# Parameters Stuffs
+Parameters:
+  KeyName:
+    Description: Existing EC2 key pair used to SSH
+    Type: AWS::EC2::KeyPair::KeyName
+    ConstraintDescription: must be the name of an existing EC2 KeyPair
+    Default: vockey
+  HomeIP:
+    Description: 130.108.227.193/32
+    Type: String
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/32$'
+    ConstraintDescription: Must be a single IPv4 address in /32 form
+  InstanceType:
+    Description: EC2 Instance Type
+    Type: String
+    Default: t2.micro
+    AllowedValues: [t2.micro, t3.micro, t2.small, t3.small]
+  VolumeSize:
+    Description: root volume size
+    Type: Number
+    Default: 30
+  WebPort: 
+    Description: Port for the site to be served on
+    Type: Number
+    Default: 80  
+  WebhookPort:
+    Description: Port the webhook listener is on
+    Type: Number
+    Default: 9000
+AWSRegionAMI: # AMI for Ubuntu server
+    us-east-1: # N. Virginia
+      HVM64: ami-0d97d7f07b25dd693 # Verify this in EC2 console later, this is just from my last lab
+
