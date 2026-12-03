@@ -51,6 +51,10 @@ References I like:
     - This gets read in through `Mappings` in the template. It should get read with `!FindInMap [AWSRegionAMI, !Ref 'AWS::Region', HVM64]`.
 - **Default user**: `ubuntu`
 
+### Instance Info
+- `t2.medium`: 2 CPU Cores, 4 GB Ram. Extra memory to help with the host
+    - Even though that's the default, `t2.micro`, `t2.small`, `t3.micro`, `t3.small`, and `t3.medium` are listed as allowed in case it's goofed and I mess with it at stack creation.
+
 *(temp, documentation reqs)*
 ```md
 1. EC2 Instance Details
