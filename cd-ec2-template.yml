@@ -197,3 +197,24 @@ Resources:
           #!/bin/bash -xe
           apt-get update && \
           hostnamectl set-hostname Fairweather-CD
+  # Elastic IP
+  CDIPAddress:
+    Type: 'AWS::EC2::EIP'
+    DependsOn: AttachGateway
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Application
+          Value: !Ref 'AWS::StackId'
+        - Key: Name
+          Value: Fairweather-CD-EIP
+  CDIPAssociation:
+    Type: 'AWS::EC2::EIPAssociation'
+    Properties: 
+      AllocationId: !GetAtt 'CDIPAddress.AllocationId'
+      InstanceId: !Ref CDInstance
+# Output the EIP for tracking, why not
+Outputs:
+  ElasticIP:
+    Description: Elastic IP for the CD Host
+    Value: !Ref CDIPAddress
