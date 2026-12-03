@@ -30,6 +30,8 @@ Create a `README.md` in the root folder of your GitHub repository:
 
 # Part 1 - Script a Refresh
 
+Reference for now: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-eipassociation.html
+
 *(temp, documentation reqs)*
 ```md
 1. EC2 Instance Details
