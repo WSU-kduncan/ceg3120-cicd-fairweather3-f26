@@ -21,7 +21,7 @@ Parameters:
   InstanceType:
     Description: EC2 Instance Type
     Type: String
-    Default: t2.micro
+    Default: t2.medium
     AllowedValues: [t2.micro, t3.micro, t2.small, t3.small, t2.medium, t3.medium]
   VolumeSize:
     Description: root volume size
