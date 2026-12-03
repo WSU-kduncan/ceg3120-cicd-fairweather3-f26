@@ -164,4 +164,36 @@ Resources:
         - Key: Application
           Value: !Ref 'AWS::StackId'
         - Key: Name
-          Value: Fairweather-CD-SG    
+          Value: Fairweather-CD-SG   
+  # Instance Stuff Next
+  CDInstance:
+    Type: 'AWS::EC2::Instance'
+    DependsOn: PublicIgRoute
+    Properties: 
+      ImageId: !FindInMap [AWSRegionAMI, !Ref 'AWS::Region', HVM64]
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      Tags:
+        - Key: Application
+          Value: !Ref 'AWS::StackId'
+        - Key: Name
+          Value: Fairweather-CD-Host
+      NetworkInterfaces:
+        - GroupSet:
+            - !Ref CDSecurityGroup
+          AssociatePublicIpAddress: 'true'
+          DeviceIndex: '0'
+          DeleteOnTermination: 'true'
+          SubnetId: !Ref PublicSubnet
+          PrivateIpAddress: 192.168.0.10 # I gotta make sure this is valid for the public subnet. Assuming this is going to cause an issue, I hate these numbers
+      BlockDeviceMappings: #Expand to 30 root disk instead of 8
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: !Ref VolumeSize
+            VolumeType: gp3
+            DeleteOnTermination: 'true'
+      UserData:
+        Fn::Base64: | 
+          #!/bin/bash -xe
+          apt-get update && \
+          hostnamectl set-hostname Fairweather-CD
