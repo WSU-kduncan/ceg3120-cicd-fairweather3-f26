@@ -96,3 +96,72 @@ Resources:
     Properties:
       SubnetId: !Ref PublicSubnet
       RouteTableId: !Ref PublicRouteTable    
+
+  #Security Group Stuffs
+  CDSecurityGroup:
+    Type: 'AWS::EC2::SecurityGroup'
+    Properties:
+      VpcId: !Ref VPC
+      GroupDescription: CD Host - SSH Should work from home and WSU, anywhere can web, webhook gets github and from home
+      SecurityGroupIngress:
+        #SSH
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref HomeIP # Home
+        - IpProtocol:
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 130.108.0.0/16 #WSU
+        # Web
+        - IpProtocol: tcp
+          FromPort: !Ref WebPort
+          ToPort: !Ref WebPort
+          CidrIpv6: '::/0' # I think this should let any IPv6 work for HTTP
+        # Webhook (home)
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: !Ref HomeIP
+        # Webhook (GitHub (Hooks gathered from the link in the lab))
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 9.234.106.48/28 
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 9.234.98.160/28 
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 9.234.98.176/28
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 192.30.252.0/22  
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 185.199.108.0/22
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 140.82.112.0/20 
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 143.55.64.0/20 
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 2a0a:a440::/29 
+        - IpProtocol: tcp
+          FromPort: !Ref WebhookPort
+          ToPort: !Ref WebhookPort
+          CidrIp: 2606:50c0::/32
+      Tags:
+        - Key: Application
+          Value: !Ref 'AWS::StackId'
+        - Key: Name
+          Value: Fairweather-CD-SG    
