@@ -45,6 +45,12 @@ The CD Host is built with the template [cd-ec2-template.yml](./cd-ec2-template.y
 References I like:
 - https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-eipassociation.html`
 
+### AMI Info
+- **OS**: `Ubuntu 24.04`
+- **AMI ID** (us-east-1): `ami-0d97d7f07b25dd693`
+    - This gets read in through `Mappings` in the template. It should get read with `!FindInMap [AWSRegionAMI, !Ref 'AWS::Region', HVM64]`.
+- **Default user**: `ubuntu`
+
 *(temp, documentation reqs)*
 ```md
 1. EC2 Instance Details
