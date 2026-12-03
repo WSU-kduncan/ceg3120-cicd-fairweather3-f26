@@ -30,7 +30,20 @@ Create a `README.md` in the root folder of your GitHub repository:
 
 # Part 1 - Script a Refresh
 
-Reference for now: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-eipassociation.html
+### EC2 Instance Details
+
+The CD Host is built with the template [cd-ec2-template.yml](./cd-ec2-template.yml). The template should be making:
+
+- **VPC**: `Fairweather-CD-VPC`
+- **Public Subnet**: `Fairweather-CD-PublicSubnet`
+- **InternetGateway**: `Fairweather-CD-IGW`, which should be attacked to the VPC
+- **Route Table**: `Fairweather-CD-PublicRT`, defaulted to *0.0.0.0/0*.
+- **Security Group**: `Fairweather-CD-SG`, which is explained below **ME: EXPLAIN IT BELOW LATER, NOT DOING THAT NOW**
+- **EC2 Instance**: `Fairweather-CD-Host`, hostname *Fairweather-CD*
+- **Elastic IP**: `Fairweather-CD-EIP`, associated with the created instance.
+
+References I like:
+- https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-eipassociation.html`
 
 *(temp, documentation reqs)*
 ```md
