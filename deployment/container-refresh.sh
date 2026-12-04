@@ -21,3 +21,7 @@ docker rm $CONTAINER_NAME
 
 echo "starting a new container"
 docker run -d --name "$CONTAINER_NAME" --restart unless-stopped -p 80:80 "$IMAGE"
+
+# Get rid of old image layers
+docker image prune -f
+docker ps --filer "name=$CONTAINER_NAME"
