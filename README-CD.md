@@ -55,6 +55,34 @@ References I like:
 - `t2.medium`: 2 CPU Cores, 4 GB Ram. Extra memory to help with the host
     - Even though that's the default, `t2.micro`, `t2.small`, `t3.micro`, `t3.small`, and `t3.medium` are listed as allowed in case it's goofed and I mess with it at stack creation.
 
+### Security Groups
+*Fill in later, I don't like this part*
+
+### Docker Installation
+
+*How to install docker into the instance*
+
+```bash
+# SSH Into the CD host
+ssh -i labuser.pem ubuntu@elastic-ip-address
+
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker ubuntu
+exit
+```
+
+*How to confirm Docker is installed*
+
+```bash
+docker --version
+systemctl is-enabled docker
+docker run --rm hello-world
+```
+
+Realistically speaking, these commands should show docker's version to prove it's installed, print "enabled", and pull a test image that should also print "hello from docker" or whatever that image actually does.
+
 *(temp, documentation reqs)*
 ```md
     - Security Group configuration
