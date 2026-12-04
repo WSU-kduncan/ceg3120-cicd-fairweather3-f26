@@ -73,7 +73,7 @@ sudo usermod -aG docker ubuntu
 exit
 ```
 
-*How to confirm Docker is installed*
+*How to confirm Docker is installed and can run a container*
 
 ```bash
 docker --version
@@ -82,6 +82,24 @@ docker run --rm hello-world
 ```
 
 Realistically speaking, these commands should show docker's version to prove it's installed, print "enabled", and pull a test image that should also print "hello from docker" or whatever that image actually does.
+
+*Testing my container repo image from DockerHub*
+
+```bash
+# Getting the image
+docker pull nfairweather93/count-up:latest
+docker images
+
+#Running a container from the image
+docker run -it --rm -p 80:80 --name web-testing nfairweather93/count-up:latest
+```
+
+- `-it` and `-d`
+    - `-it` is interactive, the container stays in the foreground on the terminal. You can see whatever the server is logging in the terminal, and ctrl+c will kill it like other commands.
+    - `-d` is detached, which keeps the container in the background and only prints the ID. After disconnecting from the terminal, it should keep running, but the logs have to be read through `docker logs`.
+    - Realistically speaking, `-d` is the better option to use after testing so that the website will keep running after I log out or if anything reboots.
+
+From this point, the website should be up at `http://32.194.189.116`
 
 *(temp, documentation reqs)*
 ```md
