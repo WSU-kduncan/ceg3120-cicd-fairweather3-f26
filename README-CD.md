@@ -223,6 +223,14 @@ There is one hook defined which should contain this stuff:
 
 **Settings get to match inside of GitHub (Repository/Settings/Webhooks)**:
 
+Had to create a webhook inside of GitHub:
+- **Payload URL**: `http://32.194.189.116:9000/hooks/container-refresh`
+- **Content Type**: `application/json`
+- **Secret**: same secret in hooks.json
+- **SSL Verification**: `Disabled`
+- **Which Events**: "Workflow Runs" enabled; "Pushes" disabled.
+
+
 *(Temp, Documentation again)*
 ```md
 - Configuring a webhook Listener on EC2 Instance
