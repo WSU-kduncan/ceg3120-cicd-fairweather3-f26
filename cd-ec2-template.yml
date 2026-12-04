@@ -109,11 +109,15 @@ Resources:
           FromPort: 22
           ToPort: 22
           CidrIp: !Ref HomeIP # Home
-        - IpProtocol:
+        - IpProtocol: tcp
           FromPort: 22
           ToPort: 22
           CidrIp: 130.108.0.0/16 #WSU
         # Web
+        - IpProtocol: tcp
+          FromPort: !Ref WebPort
+          ToPort: !Reef WebPort
+          CidrIp: 0.0.0.0/0
         - IpProtocol: tcp
           FromPort: !Ref WebPort
           ToPort: !Ref WebPort
@@ -155,11 +159,11 @@ Resources:
         - IpProtocol: tcp
           FromPort: !Ref WebhookPort
           ToPort: !Ref WebhookPort
-          CidrIp: 2a0a:a440::/29 
+          CidrIpv6: 2a0a:a440::/29 
         - IpProtocol: tcp
           FromPort: !Ref WebhookPort
           ToPort: !Ref WebhookPort
-          CidrIp: 2606:50c0::/32
+          CidrIpv6: 2606:50c0::/32
       Tags:
         - Key: Application
           Value: !Ref 'AWS::StackId'
