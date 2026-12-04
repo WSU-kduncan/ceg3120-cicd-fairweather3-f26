@@ -1,0 +1,9 @@
+[Unit]
+Description=WEbhook listener that refreshes the website container on Docker
+
+[Service]
+User=ubuntu
+ExecStart=/usr/bin/webhook -hooks /home/ubuntu/deployment/hooks.json -verbose
+
+[Install]
+WantedBy=multi-user.target
