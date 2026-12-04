@@ -160,6 +160,36 @@ wget https://raw.githubusercontent.com/WSU-kduncan/ceg3120-cicd-fairweather3-f26
 chmod +x container-refresh.sh
 ```
 
+**Making sure the script works on the instance**
+
+The script seems to be working. This was done through:
+
+```bash
+# Running the script without a change
+~/deployment/container-refresh.sh
+
+# Making a change to the docker image
+# This required a change to index.html and being located in that folder as the current working directory
+docker build -t nfairweather93/count-up:latest .
+docker push nfairweather93/count-up:latest
+
+# Runn da script again
+~/deployment/container-refresh.sh
+```
+
+After running the script the second time, I was able to open `http://32.194.189.116` and the change appeared in my browser.
+
+I was even able to reboot and re-ssh in to see the image being listed as 'up'. To do so, I ran:
+
+```bash
+sudo reboot
+#Waited a sec
+docker ps
+```
+
+At this point, *website* was listed as `up` for a a few seconds without me having to start it.
+
+
 --- 
 
 # Part 2 - Listen
