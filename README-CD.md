@@ -64,7 +64,7 @@ References I like:
 
 ```bash
 # SSH Into the CD host
-ssh -i labuser.pem ubuntu@elastic-ip-address
+ssh -i labuser.pem ubuntu@32.194.189.116
 
 sudo apt update
 sudo apt install -y docker.io
