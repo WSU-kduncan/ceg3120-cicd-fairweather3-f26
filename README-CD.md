@@ -57,10 +57,6 @@ References I like:
 
 *(temp, documentation reqs)*
 ```md
-1. EC2 Instance Details
-    - AMI information
-    - Instance type 
-    - Recommended volume size
     - Security Group configuration
     - Security Group configuration justification / explanation
 2. Docker Setup on OS on the EC2 instance
