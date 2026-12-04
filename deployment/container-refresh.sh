@@ -24,4 +24,4 @@ docker run -d --name "$CONTAINER_NAME" --restart unless-stopped -p 80:80 "$IMAGE
 
 # Get rid of old image layers
 docker image prune -f
-docker ps --filer "name=$CONTAINER_NAME"
+docker ps --filter "name=$CONTAINER_NAME"
