@@ -56,7 +56,18 @@ References I like:
     - Even though that's the default, `t2.micro`, `t2.small`, `t3.micro`, `t3.small`, and `t3.medium` are listed as allowed in case it's goofed and I mess with it at stack creation.
 
 ### Security Groups
-*Fill in later, I don't like this part*
+
+| Port | Protocol | Source | Reason |
+|------|----------|--------|--------|
+|22    |TCP       |HomeIP  |SSH Home|
+|22    |TCP       |`130.180.0.0/16`|SSH WSU|
+|80    |TCP       |`0.0.0.0/0`|Any IPv4 for Web|
+|80    |TCP       |`::/0`|Any IPv6 for Web|
+|9000  |TCP       |HomeIP|Webhook from home|
+|9000  |TCP       |Webhook IP Ranges|GitHub webhook deliveries IPv4|
+|9000  |TCP       |`2a0a:a440::/29`,` 2606:50c0::/32`|GitHub webhook deliveries IPv6|
+
+#### SG Justifications
 
 ### Docker Installation
 
