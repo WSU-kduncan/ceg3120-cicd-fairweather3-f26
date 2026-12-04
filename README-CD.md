@@ -230,6 +230,22 @@ Had to create a webhook inside of GitHub:
 - **SSL Verification**: `Disabled`
 - **Which Events**: "Workflow Runs" enabled; "Pushes" disabled.
 
+---
+
+**To verify the definition file was loaded by `webhook`**
+
+Actually get the file into the instance, as I forgot to until now... :
+```bash
+cd ~/deployment
+wget -O hooks.json https://raw.githubusercontent.com/WSU-kduncan/ceg3120-cicd-fairweather3-f26/refs/heads/main/deployment/hooks.json
+```
+Start webhook:
+```bash
+webhook -hooks /home/ubuntu/deployment/hooks.json -verbose
+```
+It shows that it found the webhook, and it's running in the correct location.
+
+---
 
 *(Temp, Documentation again)*
 ```md
