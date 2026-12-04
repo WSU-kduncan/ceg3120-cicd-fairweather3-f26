@@ -144,6 +144,22 @@ A couple of variables are listed at the top of my script.
 - **IMAGE** is just the image being pulled.
 - **CONTAINER_NAME** is whatever I want the container to be named.
 
+---
+
+**Putting the script on my instance**
+
+I kinda just brute forced it? *On the instance I:*
+
+```bash
+mkdir -p ~/deployment
+
+cd ~/deployment
+
+wget https://raw.githubusercontent.com/WSU-kduncan/ceg3120-cicd-fairweather3-f26/refs/heads/main/deployment/container-refresh.sh
+
+chmod +x container-refresh.sh
+```
+
 --- 
 
 # Part 2 - Listen
