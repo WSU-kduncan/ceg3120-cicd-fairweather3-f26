@@ -68,6 +68,10 @@ References I like:
 |9000  |TCP       |`2a0a:a440::/29`,` 2606:50c0::/32`|GitHub webhook deliveries IPv6|
 
 #### SG Justifications
+- **SSH (22)** allows admin access. With that, I have it limited to places I work, aka my home IP and the WSU campus, since I most frequently work in the library.
+- **Web (80)** holds the website, so it should be accessible from anywhere, both IPv4 and IPV6.
+- **Webhook (9000)**: This one is a little more confusing, but it should be an endpoint for a redeploy (I think..?). It's reachable by GitHub's webhook servers and my home ip, since anyone with access could then make the server restart the container repeatedly.
+- **Elastic IP**: the elastic ip is just a permanent IP address so that the instance doesn't change IP's every time it starts and stops. The IP just gets pulled from the stack when it's created in `CloudFormation`'s outputs.
 
 ### Docker Installation
 
