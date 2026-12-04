@@ -294,6 +294,26 @@ systemctl is-enabled webhook # should output "enabled"
 
 # Part 3 - Send a Payload
 
+*I already did task 1 for the most part before..*
+
+But, for the sake of my own brain, here's the settings of that webhook:
+
+|Setting|Value|Reason|
+|-------|-----|------|
+|Payload URL|http://32.194.189.116:9000/hooks/container-refresh|The elastic IP doesn't change, and then it's combined with the webhook port and the hook id from `hooks.json`|
+|Content Type|`application/json`|`webook` parses through a JSON file `hooks.json`|
+|Secret|the same secret as `hooks.json`|GitHub signs each payload with it to verify|
+|SSL Verification|`Disabled`|the listener uses HTTP, it doesn't need to verify anything else|
+|Events|`Workflow runs only`|workflow runs fire after the image is on DockerHub|
+
+GitHub can only reach the listener through the security group. It allows port 9000 from the webhook ip's (from `https://api.github.com/meta`)
+
+**Chosen Event:**
+
+I chose `workflow_run` as GitHub sends a payload whenever a GitHub Actions workflow in the repo is completed. My workflow runs whenever I push a version tag (such as v1.1.1 from the last project). That builds the image and pushes the most recent one to DockerHub as `latest`.
+
+My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `success`, meaning the entire run finished.
+
 *(temp, documentation again)*
 ```md
 1. Configuring a GitHub Webhook
