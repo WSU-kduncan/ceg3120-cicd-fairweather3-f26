@@ -194,6 +194,20 @@ At this point, *website* was listed as `up` for a a few seconds without me havin
 
 # Part 2 - Listen
 
+**Installing adnanh's webhook**
+
+To install the webhook, I SSH'd back into the instance, and then ran
+
+```bash
+# Installation
+sudo apt update
+sudo apt install -y webhook
+
+# Verification jazz
+webhook --version
+which webhook
+```
+
 *(Temp, Documentation again)*
 ```md
 - Configuring a webhook Listener on EC2 Instance
