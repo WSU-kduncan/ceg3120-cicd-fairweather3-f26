@@ -1,0 +1,8 @@
+[
+    {
+        "id": "container-refresh",
+        "execute-command": "~/deployment/container-refresh.sh",
+        "command-working-directory": "~/deployment",
+        "response-message": "Refreshing Container Yippee!"
+    }
+]
