@@ -121,15 +121,29 @@ docker run -it --rm -p 80:80 --name web-testing nfairweather93/count-up:latest
 
 From this point, the website should be up at `http://32.194.189.116`
 
-*(temp, documentation reqs)*
-```md
-    - Security Group configuration
-    - Security Group configuration justification / explanation
-4. Scripting Container Application Refresh
-    - Description of the bash script
-    - How to test / verify that the script successfully performs its taskings
-    - **LINK to bash script** in repository
-```
+---
+
+### Bash Script Stuffs
+
+**Description of the bash script**
+
+[deployment/container-refresh.sh](./deployment/container-refresh.sh) should replace the running website with whatever is the `latest` version on DockerHub.
+
+*How it works:*
+
+1. Pulls the image (`nfairweather93/count-up:latest`). That pull is followed by the `|| exit ``, so that if the pulls fails, for I believe any reason, the script should exit immediately and leave the old container, so that something keeps running.
+2. The old container is stopped and removed. On the first run, I don't believe there should be a container, so nothing should happen from this and the script should continue.
+3. The new container is ran with:
+    - `-d`, detached so it's in the background
+    - `--restart unless-stopped` so that Docker restarts the container whenever the docker daemon starts.
+    - `-p 80:80` to actually publish the site
+4. Old image layers are pruned so repeated deploys don't cram the disk full of layers on layers.
+
+A couple of variables are listed at the top of my script.
+
+- **IMAGE** is just the image being pulled.
+- **CONTAINER_NAME** is whatever I want the container to be named.
+
 --- 
 
 # Part 2 - Listen
