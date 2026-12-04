@@ -208,6 +208,21 @@ webhook --version
 which webhook
 ```
 
+### Webhook definition file
+
+The hook definition is in my file [`deployment/hooks.json`](./deployment/hooks.json). On the instance, it should be stored at the filepath `/home/ubuntu/deployment/hooks.json`.
+
+There is one hook defined which should contain this stuff:
+- **ID**: *container-refresh*, which is the hooks name
+- **execute-command**: the path to the refresh script on the instance
+- **command-working-directory**: the folder that the script runs inside of
+- **response-message**: the text returned to the user who triggers the hook
+- **trigger-rule**: An and of two checks (so that both have to pass, or the script gets nuked).
+    - `payload-hmac-sha256` so that each delivery is signed with HMAC-SHA256. The result should be sent inside of `X-Hub-Signature-256`. Webhook should compare with its secret, thus proving the connection to GitHub.
+    - `workflow_run.conclusion` needs to be "success", as GitHub should only return that when the Action finishes, meaning everything was successful and the new image is good to go.
+
+**Settings get to match inside of GitHub (Repository/Settings/Webhooks)**:
+
 *(Temp, Documentation again)*
 ```md
 - Configuring a webhook Listener on EC2 Instance
