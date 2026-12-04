@@ -3,6 +3,11 @@
         "id": "container-refresh",
         "execute-command": "~/deployment/container-refresh.sh",
         "command-working-directory": "~/deployment",
-        "response-message": "Refreshing Container Yippee!"
+        "response-message": "Refreshing Container Yippee!",
+        "trigger-rule":{
+            "type": "payload-hmac-sha256",
+            "secret": "8eb877ed0f78dec19c73e35f0abafc4543467b39",
+            "parameter": {"source": "header", "name": "X-Hub-Signature-256"}
+        }
     }
 ]
