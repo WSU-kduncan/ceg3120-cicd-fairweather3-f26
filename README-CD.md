@@ -265,7 +265,7 @@ The [webhook.service](./deployment/webhook.service) file also needs added to the
 
 ```bash
 cd ~/deployment
-wget -O raw link
+wget -O https://raw.githubusercontent.com/WSU-kduncan/ceg3120-cicd-fairweather3-f26/refs/heads/main/deployment/webhook.service
 sudo cp webhook.service /etc/systemd/system/webhook.service
 sudo systemctl daemon-reload
 sudo systemctl enable webhook
