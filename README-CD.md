@@ -105,11 +105,6 @@ From this point, the website should be up at `http://32.194.189.116`
 ```md
     - Security Group configuration
     - Security Group configuration justification / explanation
-3. Testing on EC2 Instance
-    - How to pull container image from DockerHub repository
-    - How to run container from image 
-      - Note the differences between using the `-it` flag and the `-d` flags and which you would recommend once the testing phase is complete
-    - How to verify that the container is successfully serving the web application
 4. Scripting Container Application Refresh
     - Description of the bash script
     - How to test / verify that the script successfully performs its taskings
