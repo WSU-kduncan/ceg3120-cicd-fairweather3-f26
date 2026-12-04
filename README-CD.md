@@ -26,6 +26,11 @@ Create a `README.md` in the root folder of your GitHub repository:
 1. Summarize the project contents in the repository
 2. Link to `README-CI.md` and `README-CD.md` with a brief summary about what users will find in each document. 
 ```
+
+## Resources:
+
+Docker pruning: `docs.docker.com/engine/manage-resources/pruning/`
+
 ---
 
 # Part 1 - Script a Refresh
