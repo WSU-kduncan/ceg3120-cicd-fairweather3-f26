@@ -116,7 +116,7 @@ Resources:
         # Web
         - IpProtocol: tcp
           FromPort: !Ref WebPort
-          ToPort: !Reef WebPort
+          ToPort: !Ref WebPort
           CidrIp: 0.0.0.0/0
         - IpProtocol: tcp
           FromPort: !Ref WebPort
