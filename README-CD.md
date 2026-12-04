@@ -87,10 +87,6 @@ Realistically speaking, these commands should show docker's version to prove it'
 ```md
     - Security Group configuration
     - Security Group configuration justification / explanation
-2. Docker Setup on OS on the EC2 instance
-    - How to install Docker for OS on the EC2 instance
-    - Additional dependencies based on OS on the EC2 instance
-    - How to confirm Docker is installed and that OS on the EC2 instance can successfully run containers
 3. Testing on EC2 Instance
     - How to pull container image from DockerHub repository
     - How to run container from image 
