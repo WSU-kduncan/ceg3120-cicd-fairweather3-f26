@@ -277,23 +277,6 @@ systemctl status webhook
 
 After running this, my *status* is marked as running. 
 
-*(Temp, Documentation again)*
-```md
-- Configuring a webhook Listener on EC2 Instance
-    - How to install adnanh's webhook to the EC2 instance
-    - How to verify successful installation
-    - Summary of the webhook definition file
-    - How to verify definition file was loaded by webhook
-    - How to verify webhook is receiving payloads that trigger it
-        - how to monitor logs from running webhook
-        - what to look for in docker process views
-    - LINK to definition file in repository
-- Configure a webhook Service on EC2 Instance
-    - Summary of webhook service file contents
-    - How to enable and start the webhook service
-    - How to verify webhook service is capturing payloads and triggering bash script
-    - LINK to service file in repository
-```
 ---
 
 # Part 3 - Send a Payload
