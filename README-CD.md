@@ -277,6 +277,19 @@ systemctl status webhook
 
 After running this, my *status* is marked as running. 
 
+**to summarize the `webhook` service file contents:**
+- `[Unit]` is a simple description, which can be seen in `systemctl status`
+- `[Service]`:
+    - `User=ubuntu` is pretty self-explanatory. Ubuntu is the user instead of root, and ubuntu has access to docker
+    - `ExecStart` is the command system runs which should load the hook definition. `-verbose` is added to its log is able to be read in `journalctl`.
+- `[Install]`: uses `WantedBy=multi-user.target` which makes webhook start during boot once the service is on.
+
+It can be checked with a couple of commands:
+```bash
+systemctl status webhook #should show "active (running)"
+systemctl is-enabled webhook # should output "enabled"
+```
+
 ---
 
 # Part 3 - Send a Payload
