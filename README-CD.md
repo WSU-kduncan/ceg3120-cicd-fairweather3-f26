@@ -314,6 +314,32 @@ I chose `workflow_run` as GitHub sends a payload whenever a GitHub Actions workf
 
 My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `success`, meaning the entire run finished.
 
+**Not chosen events**:
+|Event|Fire Timing|Why not|
+|-----|-----------|-------|
+|`push`|When the commit or tag gets to GitHub|This fires before the Actions has started. The script would pull `latest`, but latest would be the old version because of the time it actually takes to build.|
+|`create`|When a tag or branch is made|Exact same issue as above|
+|`release`|When a GitHub release is published|I don't use releases, and I'm also pretty sure it would have the same issue as above.|
+|`workflow_job`|When a job in a workflow is started or completed|If multiple jobs were added, it would make sense that a job could be finished before the image is actually pushed, which would create the same problem the other events face|
+
+**Verifying a successful payload delivery**
+
+*To check on GitHub:*
+- Go to settings > webhooks > recent deliveries
+    - The latest `workflow run` delivery can be opened to show the following:
+        - The request tab says that the action is "completed" and the conclusion is "success"
+        - The response tab has status `200` and my message `Refreshing Container Yippee!`.
+
+*To check in a terminal:*
+- The instance logs (`journalctl -u webhook -f`) show the request, `container-refresh` actually triggering, and the script's outputs.
+- `docker ps` shows the website's name with a new container id and a fresh uptime. 
+    - With this, the website in the browser (might have the ctrl+shift+r) shows any changes.
+- Redeliver can be selected on GitHub to re-send a delivery and not push a new tag
+
+
+
+
+
 *(temp, documentation again)*
 ```md
 1. Configuring a GitHub Webhook
