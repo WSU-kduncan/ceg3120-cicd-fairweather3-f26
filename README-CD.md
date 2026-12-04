@@ -84,7 +84,7 @@ References I like:
 
 ```bash
 # SSH Into the CD host
-ssh -i labuser.pem ubuntu@32.194.189.116
+ssh -i ~/.ssh/labsuser.pem ubuntu@32.194.189.116
 
 sudo apt update
 sudo apt install -y docker.io
@@ -244,6 +244,20 @@ Start webhook:
 webhook -hooks /home/ubuntu/deployment/hooks.json -verbose
 ```
 It shows that it found the webhook, and it's running in the correct location.
+
+### To run a test of it working:
+- I created a tag of a commit to the website with `git tag v1.1.2`
+- I created one SSH terminal. This terminal had a webhook in the foreground
+    - `webhook -hooks /home/ubuntu/deployment/hooks.json -verbose`
+- I created another SSH terminal to watch the containers
+    - `watch docker ps`
+- In a third terminal (in my case my vscode), I pushed the commit and tag.
+
+In this instance, my results were this:
+- **GitHub Actions Tab**: The commit message turned to green
+- **First terminal** showed the script output once the action went green
+- **Second terminal** showed the website in `docker ps` (it's uptime was a few seconds, as it reset)
+- **Settings/Webhooks/Recent Deliveries** in GitHub showed me my "Refreshing Container Yippee!" message.
 
 ---
 
