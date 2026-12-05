@@ -78,7 +78,7 @@ The project is inherently flawed. The webhook secret is in the public repo. Tech
 
 ### EC2 Instance Details
 
-The CD Host is built with the template [cd-ec2-template.yml](./cd-ec2-template.yml). The template should be making:
+The CD Host is built with the template [cd-ec2-template.yml](./.github/workflows/cd-ec2-template.yml). The template should be making:
 
 - **VPC**: `Fairweather-CD-VPC`
 - **Public Subnet**: `Fairweather-CD-PublicSubnet`
