@@ -407,8 +407,3 @@ To validate, the webhook can be sent a request from a command like `curl` that i
 Since timing of the event isn't really a problem, **GitHub** should be used as it sign's payloads and can be a far more secure system than using **DockerHub**. I also find it way easier to test with GitHub, since it has a redeliver button and I don't have to keep tagging things over and over again to see functionality.
 
 ---
-### Testing & Proof (Temporary, going to delete once I finish my screenshots)
-```md
-
-10. End to end - after pushing a new tag with a visible change, the site in a browser and docker ps before and after, showing a new container ID and your change without you logging in to the instance.
-```
