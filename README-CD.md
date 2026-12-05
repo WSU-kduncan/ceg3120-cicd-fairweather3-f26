@@ -409,7 +409,6 @@ Since timing of the event isn't really a problem, **GitHub** should be used as i
 ---
 ### Testing & Proof (Temporary, going to delete once I finish my screenshots)
 ```md
-1. Instance and Security Group - your EC2 instance running, and its Security Group inbound rules, including the port your webhook listens on.
 2. Docker on the instance - docker --version, and docker ps running without sudo.
 3. Site from your image - docker ps showing your DockerHub image running with its port mapping, and a browser showing your site at the instance's public IP.
 4. Refresh script - docker ps before and after running your script, showing a new container ID running the latest image.
