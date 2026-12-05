@@ -8,14 +8,18 @@ This class repository houses a small, kinda dumb website, but, it also houses a 
 ## Repo Contents
 |Location|What it does :O|
 |--------|---------------|
-|[`web-content`](./web-content/)||
-|.github/workflows||
-|[`EC2 Template`](./cd-ec2-template.yml)||
-|[`Container Refresh Script`](./deployment/container-refresh.sh)||
-|[`hooks.json`](./deployment/hooks.json)||
-|[`webhook.service`](./deployment/webhook.service)||
-|[`README-CD.md`](./README-CD.md)||
-|[`README-CI.md`](./README-CI.md)||
+|[`web-content`](./web-content/)|Website and Dockerfile used to make the image|
+|.github/workflows|The GitHub Actions workflow that can build and push the image to DockerHub|
+|[`EC2 Template`](./cd-ec2-template.yml)|CF Template to build the EC2 server|
+|[`Container Refresh Script`](./deployment/container-refresh.sh)|Bash script to pull the latest image and replace the currently running one|
+|[`hooks.json`](./deployment/hooks.json)|Hook definition to run the script when a correct payload arrives from GitHub|
+|[`webhook.service`](./deployment/webhook.service)|systemd service file to start the webhooks when the server turns on|
+|[`README-CD.md`](./README-CD.md)|Documentation for continuous deployment, how it was created, and how it works|
+|[`README-CI.md`](./README-CI.md)|Documentation for continuous integration, how it was created, and how it works|
 
+## Extra Explanation
 
-## Extra Documentation
+- **README-CI.md: Continuous Integration**
+    - Specifically talks about how the website was containerized by Docker, and how GitHub Actions is able to build and push versions of the image to DockerHub when a tag is pushed.
+- **README-CD.md: Continuous Deployment**
+    - Specifically talks about how the EC2 server is created and set up with Docker, how the container-refresh script works, and how and why the webhook listener works.
