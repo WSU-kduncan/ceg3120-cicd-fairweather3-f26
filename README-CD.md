@@ -409,11 +409,6 @@ Since timing of the event isn't really a problem, **GitHub** should be used as i
 ---
 ### Testing & Proof (Temporary, going to delete once I finish my screenshots)
 ```md
-4. Refresh script - docker ps before and after running your script, showing a new container ID running the latest image.
-5. Restart behavior - docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' <container> showing your restart policy, and uptime with docker ps after a reboot showing the container came back on its own.
-6. Hook loaded - webhook log output showing your definition file was loaded and your hook is available.
-7. Service - systemctl status webhook showing the service active and enabled, including after the reboot from item 5.
-8. Payload delivery - your GitHub webhook's Recent Deliveries showing a successful delivery to your instance, and the webhook log entry for that delivery.
-9. Negative test - send a request to your hook that does not meet your trigger rules (for example, a curl POST without a valid signature). Show the response, the webhook log entry, and docker ps showing that the container ID did not change.
+
 10. End to end - after pushing a new tag with a visible change, the site in a browser and docker ps before and after, showing a new container ID and your change without you logging in to the instance.
 ```
