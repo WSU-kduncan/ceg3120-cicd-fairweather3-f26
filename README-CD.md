@@ -101,6 +101,14 @@ References I like:
 - `t2.medium`: 2 CPU Cores, 4 GB Ram. Extra memory to help with the host
     - Even though that's the default, `t2.micro`, `t2.small`, `t3.micro`, `t3.small`, and `t3.medium` are listed as allowed in case it's goofed and I mess with it at stack creation.
 
+Here is a screenshot of the instance running:
+
+![Instance Running](./Images-Lab7/InstanceRunning.png)
+
+Here is a screenshot of the website that the instance houses, running:
+
+![Website Running](./Images-Lab7/WebsiteRunning.png)
+
 ### Security Groups
 
 | Port | Protocol | Source | Reason |
@@ -118,6 +126,10 @@ References I like:
 - **Web (80)** holds the website, so it should be accessible from anywhere, both IPv4 and IPV6.
 - **Webhook (9000)**: This one is a little more confusing, but it should be an endpoint for a redeploy (I think..?). It's reachable by GitHub's webhook servers and my home ip, since anyone with access could then make the server restart the container repeatedly.
 - **Elastic IP**: the elastic ip is just a permanent IP address so that the instance doesn't change IP's every time it starts and stops. The IP just gets pulled from the stack when it's created in `CloudFormation`'s outputs.
+
+Here is a screenshot of the security group on the instance:
+
+![security rules](./Images-Lab7/SecurityRules.png)
 
 ### Docker Installation
 
@@ -155,6 +167,10 @@ docker images
 docker run -it --rm -p 80:80 --name web-testing nfairweather93/count-up:latest
 ```
 
+Docker can be seen running in the screenshot below:
+
+![docker](./Images-Lab7/FirstDocker.png)
+
 - `-it` and `-d`
     - `-it` is interactive, the container stays in the foreground on the terminal. You can see whatever the server is logging in the terminal, and ctrl+c will kill it like other commands.
     - `-d` is detached, which keeps the container in the background and only prints the ID. After disconnecting from the terminal, it should keep running, but the logs have to be read through `docker logs`.
@@ -184,6 +200,14 @@ A couple of variables are listed at the top of my script.
 
 - **IMAGE** is just the image being pulled.
 - **CONTAINER_NAME** is whatever I want the container to be named.
+
+After the script runs, here is a screenshot of the image resetting:
+
+![refresh ran](./Images-Lab7/RefreshRan.png)
+
+The reboot policy (unless-stopped) can also be seen here:
+
+![reboot policy](./Images-Lab7/RebootPolicy.png)
 
 ---
 
@@ -230,7 +254,10 @@ docker ps
 
 At this point, *website* was listed as `up` for a a few seconds without me having to start it.
 
+When the site is updated for any reason, changes appear in the browser. Here are two screenshots of a before and after from an update:
 
+![before](./Images-Lab7/SiteBefore.png)
+![after](./Images-Lab7/SiteAfter.png)
 --- 
 
 # Part 2 - Listen
@@ -300,6 +327,18 @@ In this instance, my results were this:
 - **Second terminal** showed the website in `docker ps` (it's uptime was a few seconds, as it reset)
 - **Settings/Webhooks/Recent Deliveries** in GitHub showed me my "Refreshing Container Yippee!" message.
 
+Here is evidence of the message actually appearing in delivery contents:
+
+![contents](./Images-Lab7/DeliveryContents.png)
+
+Here is the `docker ps` command ran before and after a tag was made:
+
+![docker ps change](./Images-Lab7/DockerPS_before_after.png)
+
+Here is GitHub's recent deliveries page:
+
+![Recent Deliveries Page](./Images-Lab7/RecentDeliveries.png)
+
 ---
 
 The [webhook.service](./deployment/webhook.service) file also needs added to the instance
@@ -313,6 +352,13 @@ sudo systemctl enable webhook
 sudo systemctl start webhook
 systemctl status webhook
 ```
+
+Here is a screenshot of the webhook being loaded:
+
+![Hook Loaded](./Images-Lab7/HookLoaded.png)
+
+Additionally, here is a screenshot of the hook's active status:
+![Hook Active](./Images-Lab7/WebhookStatus.png)
 
 *For my own sake, I am marking that right here my dang AWS timed out. Resetting it now*
 
@@ -386,6 +432,11 @@ My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `suc
 The hook needs a valid `X-Hub-Signature-256` header. GitHub uses a HMAC-SHA256 header, using a secret as the key (the secret in `hooks.json`). GitHub must sign the delivery with once of those headers, and if the two don't match, the script doesn't run.
 
 To validate, the webhook can be sent a request from a command like `curl` that isn't from GitHub. If it has the wrong secret or no signature, it will yell at you and say that the hook rules are not satisfied.
+
+A bad request not working can be seen in the screenshots below (first screenshot is a failed request, second is the image not changing post-bad request):
+
+![bad request](./Images-Lab7/BadRequest.png)
+![bad request 2](./Images-Lab7/BadRequest2.png)
 
 ---
 
