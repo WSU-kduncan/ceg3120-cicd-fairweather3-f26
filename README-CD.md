@@ -5,27 +5,8 @@
 
 # Part 4 - Project Description and Diagram
 
-*(temp, reqs so I don't miss stuff)*
 
-```md
-Create a diagram (or diagrams) of the continuous deployment process configured in this project.  It should (at minimum) address how the GitHub Action running results in the server running a new container process - again, according to the workflow that this project enables.
-
-Your diagram must have a clean layout and show what happens in GitHub, in DockerHub, and on your AWS instance.
-
-1. Continuous Deployment Project Overview
-    - What is the goal of this project
-    - What tools are used in this project and what are their roles
-    - Diagram of project
-    - [If applicable] What is **not working** in this project
-2. Resources Section
-    - Note: this can be at document top, scattered within document as resources were used, or placed at bottom
-    - Add resources used in the project by linking them and making a statement of how it was used.  If generative AI was used, state which platform and what prompts were given and again, a statement of how it was used.
-
-Create a `README.md` in the root folder of your GitHub repository:
-
-1. Summarize the project contents in the repository
-2. Link to `README-CI.md` and `README-CD.md` with a brief summary about what users will find in each document. 
-```
+---
 
 ## Resources:
 
