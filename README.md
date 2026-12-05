@@ -1,2 +1,7 @@
-# CEG3120 - Course Work
-Course work for CEG 3120 at Wright State University, Department of Computer Science and Engineering
+# CEG3120 - CI/CD Projects - Nathan Fairweather
+
+## Description
+
+## Repo Contents
+
+## Extra Documentation
