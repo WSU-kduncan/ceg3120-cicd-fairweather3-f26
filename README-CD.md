@@ -409,8 +409,6 @@ Since timing of the event isn't really a problem, **GitHub** should be used as i
 ---
 ### Testing & Proof (Temporary, going to delete once I finish my screenshots)
 ```md
-2. Docker on the instance - docker --version, and docker ps running without sudo.
-3. Site from your image - docker ps showing your DockerHub image running with its port mapping, and a browser showing your site at the instance's public IP.
 4. Refresh script - docker ps before and after running your script, showing a new container ID running the latest image.
 5. Restart behavior - docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' <container> showing your restart policy, and uptime with docker ps after a reboot showing the container came back on its own.
 6. Hook loaded - webhook log output showing your definition file was loaded and your hook is available.
