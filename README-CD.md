@@ -22,7 +22,21 @@ Project 7: The goal of my project is to automatically deploy a new version of my
 |Everyone's favorite, Bash|Pulls the latest version of the website image, gets rid of the old one, starts a new one|
 
 ### Diagram
+```mermaid
+flowchart TB
+    dev["Developer<br/>git push origin vX.Y.Z"]
 
+    subgraph GH["GitHub"]
+        repo["Repo receives version tag"]
+        action["GitHub Actions starts"]
+        build["Build image from ./web-content/"]
+        hook["Workflow run completed successfully. Webhook sends payload, signed with secret signature"]
+    end
+
+    subgraph DH["DockerHub"]
+        image["nfairweather93./count-up<br/>tags:latest, X, X.Y"]
+    end
+```
 ---
 
 ## Resources:
