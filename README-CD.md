@@ -5,11 +5,11 @@
 
 # Part 4 - Project Description and Diagram
 
-**Project Goal**
+### Project Goal
 
 Project 7: The goal of my project is to automatically deploy a new version of my little webpage whenever I release one. Whenever a new version tag is pushed to GitHub, a new container image builds and is pushed to DockerHub. From there, GitHub tells my AWS EC2 server to pull the new image and replace the running container with the new one.
 
-**Tools**
+### Tools
 |Tool|Purpose|
 |----|-------|
 |GitHub|Houses my code, workflow, and deployment files. Sends a webhook when the build finishes|
@@ -20,6 +20,8 @@ Project 7: The goal of my project is to automatically deploy a new version of my
 |adnanh's webhook|Listens on port 9000 for requests from GitHub, runs the refresh container script|
 |AWS EC2|Server that runs the website and webhooks|
 |Everyone's favorite, Bash|Pulls the latest version of the website image, gets rid of the old one, starts a new one|
+
+### Diagram
 
 ---
 
