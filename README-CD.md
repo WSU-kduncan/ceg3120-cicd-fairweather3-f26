@@ -29,7 +29,8 @@ Create a `README.md` in the root folder of your GitHub repository:
 
 ## Resources:
 
-Docker pruning: `docs.docker.com/engine/manage-resources/pruning/`
+- Docker pruning: `docs.docker.com/engine/manage-resources/pruning/`
+- Docker webhooks: `https://docs.docker.com/docker-hub/repos/manage/webhooks/`
 
 ---
 
@@ -336,22 +337,28 @@ My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `suc
     - With this, the website in the browser (might have the ctrl+shift+r) shows any changes.
 - Redeliver can be selected on GitHub to re-send a delivery and not push a new tag
 
+**Validating the webhook is only requests from GitHub**
 
+The hook needs a valid `X-Hub-Signature-256` header. GitHub uses a HMAC-SHA256 header, using a secret as the key (the secret in `hooks.json`). GitHub must sign the delivery with once of those headers, and if the two don't match, the script doesn't run.
 
+To validate, the webhook can be sent a request from a command like `curl` that isn't from GitHub. If it has the wrong secret or no signature, it will yell at you and say that the hook rules are not satisfied.
 
+### GitHub Webhooks vs. DockerHub Webhooks
 
-*(temp, documentation again)*
-```md
-1. Configuring a GitHub Webhook
-    - How to enable GitHub to send payloads to the EC2 `webhook` listener
-    - Which event you chose, what triggers it to send a payload to the EC2 `webhook` listener, and why you chose it over the other events you considered, including `push`
-    - How to verify a successful payload delivery
-    - How to validate that your webhook *only triggers* when requests are coming from GitHub
-2. GitHub Webhooks vs. DockerHub Webhooks - contrast the two:
-    - What event sends a payload, and when that happens in your pipeline
-    - How the receiving server can verify who sent the payload
-    - Which you would use for this deployment, and why
-```
+**GitHub**
+- Uses many event types. My app uses `workflow_run` which sends a payload whenever the Build / Push to DockerHub workflow is completed. When `completed` and it returns `success`, it arrives at the end of the pipeline.
+
+**DockerHub**
+- Repo webhooks trigger off of image *pushes*. The payload holds the tag that was pushed and also repo details. This would also fire whenever a `docker push` was ran from any device on top of whenever a tag was pushed.
+    - https://docs.docker.com/docker-hub/repos/manage/webhooks/
+
+**Verification**
+- **GitHub** verifies each delivery through a signature. It computes an HMAC-SHA256 of the payload with the webhook's given secret, and that is sent through the `X-Hub-Signature-256` header. The receiver compares the two, and if they match, it proves that the sender knew the secret.
+
+- **DockerHub** does not sign payloads. There's no secret, so it can't prove that it came from where it wanted it from.
+
+**Which should be used**
+Since timing of the event isn't really a problem, **GitHub** should be used as it sign's payloads and can be a far more secure system than using **DockerHub**. I also find it way easier to test with GitHub, since it has a redeliver button and I don't have to keep tagging things over and over again to see functionality.
 
 ---
 ### Testing & Proof (Temporary, going to delete once I finish my screenshots)
