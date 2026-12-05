@@ -327,6 +327,8 @@ My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `suc
 |`release`|When a GitHub release is published|I don't use releases, and I'm also pretty sure it would have the same issue as above.|
 |`workflow_job`|When a job in a workflow is started or completed|If multiple jobs were added, it would make sense that a job could be finished before the image is actually pushed, which would create the same problem the other events face|
 
+---
+
 **Verifying a successful payload delivery**
 
 *To check on GitHub:*
@@ -341,11 +343,15 @@ My hook's trigger rule makes it so that `workflow_run.conclusion` has to be `suc
     - With this, the website in the browser (might have the ctrl+shift+r) shows any changes.
 - Redeliver can be selected on GitHub to re-send a delivery and not push a new tag
 
+---
+
 **Validating the webhook is only requests from GitHub**
 
 The hook needs a valid `X-Hub-Signature-256` header. GitHub uses a HMAC-SHA256 header, using a secret as the key (the secret in `hooks.json`). GitHub must sign the delivery with once of those headers, and if the two don't match, the script doesn't run.
 
 To validate, the webhook can be sent a request from a command like `curl` that isn't from GitHub. If it has the wrong secret or no signature, it will yell at you and say that the hook rules are not satisfied.
+
+---
 
 ### GitHub Webhooks vs. DockerHub Webhooks
 
