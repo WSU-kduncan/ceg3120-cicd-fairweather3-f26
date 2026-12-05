@@ -5,6 +5,11 @@
 
 # Part 4 - Project Description and Diagram
 
+**Project Goal**
+
+Project 7: The goal of my project is to automatically deploy a new version of my little webpage whenever I release one. Whenever a new version tag is pushed to GitHub, a new container image builds and is pushed to DockerHub. From there, GitHub tells my AWS EC2 server to pull the new image and replace the running container with the new one.
+
+**Tools**
 
 ---
 
