@@ -31,6 +31,10 @@ Create a `README.md` in the root folder of your GitHub repository:
 
 - Docker pruning: `docs.docker.com/engine/manage-resources/pruning/`
 - Docker webhooks: `https://docs.docker.com/docker-hub/repos/manage/webhooks/`
+- More docker webhooks: `https://hookdeck.com/webhooks/platforms/guide-to-docker-hub-webhooks-features-and-best-practices`
+- Making a GitHub webhook: `https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks`
+- About events and payloads: `https://docs.github.com/en/webhooks/webhook-events-and-payloads`
+- Viewing the deliveries: `https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries`
 
 ---
 
