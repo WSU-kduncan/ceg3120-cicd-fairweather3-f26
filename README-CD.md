@@ -47,8 +47,17 @@ flowchart TB
         run["docker run -d --restart unless-stopped -p 80:80 --name website"]
         site["New container creates the website on port 80"]
     end
+
+    dev --> repo --> action --> build
+    build -- "docker push" --> image
+    build --> hook
+    hook -- "HTTP /hooks/container-refresh" --> listener
+    listener --> rules
+    rules -- "no" --> reject
+    rules -- "yes" --> script --> pull
+    image -- "image pulled" --> pull
+    pull --> swap --> run --> site
 ```
----
 
 ## Resources:
 
