@@ -36,6 +36,17 @@ flowchart TB
     subgraph DH["DockerHub"]
         image["nfairweather93./count-up<br/>tags:latest, X, X.Y"]
     end
+
+    subgraph AWS["AWS EC2 Instance"]
+        listener["webhook service on port 9000"]
+        rules{"hooks.json rules pass. Valid signature and conclusion is success"}
+        reject["Rejected, script does not run"]
+        script["container-refresh.sh"]
+        pull["docker pull: latest"]
+        swap["docker stop and docker remove the old website"]
+        run["docker run -d --restart unless-stopped -p 80:80 --name website"]
+        site["New container creates the website on port 80"]
+    end
 ```
 ---
 
