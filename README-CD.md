@@ -59,6 +59,10 @@ flowchart TB
     pull --> swap --> run --> site
 ```
 
+## Issues
+
+The project is inherently flawed. The webhook secret is in the public repo. Technically, the assignment is fine with this (Thank you for making our lives easier), but as the assignment also states, that would not be smart in the corporate world.
+
 ## Resources:
 
 - Docker pruning: `docs.docker.com/engine/manage-resources/pruning/`
